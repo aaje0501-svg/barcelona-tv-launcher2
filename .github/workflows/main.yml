@@ -1,10 +1,11 @@
+```yaml
 name: Build Barcelona TV APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'barcelona-tv.zip'
+      - 'barcelona-tv1.zip'
       - '.github/workflows/main.yml'
 
 jobs:
@@ -17,7 +18,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q barcelona-tv.zip -d project
+          unzip -q barcelona-tv1.zip -d project
           find project -name gradlew -type f
 
       - name: Set up Java
@@ -29,11 +30,7 @@ jobs:
       - name: Build APK
         run: |
           cd project
-          keytool -genkeypair -v -keystore 
-          debug.keystore -storepass android -alias 
-          androiddebugkey -keypass android -keyalg RSA 
-          -keysize 2048 -validity 10000 -dname 
-          "CN=Android Debug,O=Android,C=US"
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           chmod +x gradlew
           ./gradlew assembleDebug
 
@@ -42,3 +39,4 @@ jobs:
         with:
           name: Barcelona-TV-APK
           path: project/**/build/outputs/apk/debug/*.apk
+```
