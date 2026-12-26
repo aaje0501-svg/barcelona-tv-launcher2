@@ -5,33 +5,36 @@ name: Build Barcelona TV APK
   workflow_dispatch:
   push:
     paths:
-      - 'barcelona-tv1.zip'
-      - '.github/workflows/main.yml'
+      - "barcelona-tv1.zip"
+      - ".github/workflows/main.yml"
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Extract project
         run: |
+          mkdir -p project
           unzip -q barcelona-tv1.zip -d project
-          find project -name gradlew -type f
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - name: Build APK
         run: |
           cd project
+          find . -name gradlew -type f
+          GRADLEW=$(find . -name gradlew -type f | head -n 1)
+          test -n "$GRADLEW"
+          chmod +x "$GRADLEW"
+          cd "$(dirname "$GRADLEW")"
           keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          chmod +x gradlew
           ./gradlew assembleDebug
 
       - name: Upload APK
