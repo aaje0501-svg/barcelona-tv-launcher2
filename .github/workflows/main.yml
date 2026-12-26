@@ -41,4 +41,3 @@ jobs:
         with:
           name: Barcelona-TV-APK
           path: project/**/build/outputs/apk/debug/*.apk
-```
