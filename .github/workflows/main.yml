@@ -1,5 +1,4 @@
-name: paths:
-  - "barca-tv.zip"
+name: "barca-tv.zip"
 
 "on":
   workflow_dispatch:
